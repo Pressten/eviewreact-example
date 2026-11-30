@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "round": 1,
+  "checks": {
+    "i18n-keys": "PASS",
+    "imports": "PASS",
+    "chart-options": "PASS",
+    "table-defaults": "PASS",
+    "provider": "PASS",
+    "css": "PASS",
+    "token-drift": "PASS",
+    "props-preserved": "PASS",
+    "steps-defaults": "PASS",
+    "dark-mode": "PASS",
+    "messagedialog-defaults": "PASS",
+    "accordion": "PASS",
+    "crumbs": "PASS",
+    "dropdown": "PASS",
+    "select-options": "PASS",
+    "rangepicker": "PASS",
+    "group-jsx": "PASS",
+    "divmessage": "PASS",
+    "select-form": "PASS",
+    "icon-shim": "PASS",
+    "jsx-extension": "PASS",
+    "datepicker-format": "PASS",
+    "icon-names": "PASS",
+    "npm-install": "SKIP"
+  },
+  "hardFailures": [],
+  "advisories": {
+    "tokenDriftReviews": [
+      {
+        "file": "src/app.css",
+        "lines": [154, 155],
+        "tokens": ["var(--thumb-w)", "var(--thumb-x)"],
+        "resolution": "有意保留：--thumb-w / --thumb-x 由 useSegmentedThumb hook (src/use-segmented-thumb.js) 通过 element.style.setProperty() 动态注入到 .ant-segmented-group 元素，非 CSS token 定义。Segmented→SelectCard 迁移后 hook 查不到 .ant-segmented-* 元素静默 return（graceful degradation），var() 引用无值时 CSS 规则不生效，无害。滑块动效丢失但不崩溃。"
+      }
+    ],
+    "propsPreservedReviews": [
+      {
+        "file": "src/components/ip-input/index.jsx",
+        "family": "TextField",
+        "issue": "COUNT_MISMATCH: 源 1 个 TextField 调用点，产物 0 个",
+        "resolution": "有意保留：src/components/ip-input/index.jsx 是源项目中未使用的组件（无任何 import 引用它）。步骤 6b 已删除此组件目录（连同 assets/shared/ip-input.jsx 源共享件），4 个 <IpInput> 调用点替换为 @/shared/IPInput。调用点数量减少是预期行为，非 style/className 丢失。"
+      }
+    ]
+  },
+  "npmInstallStatus": "SKIP（外网无法访问 @nce 内网源 cmc.centralrepo.rnd.huawei.com，仅静态检查生效）",
+  "notes": "所有 22 个 check 脚本 + 1 个方案C专属脚本（check-icon-names）全部 PASS。check-dark-mode 初轮 FAIL（TextArea 暗色覆盖缺失），已修复（src/shared/TextArea/TextArea.css 加 .aui3_1_dark .ev_textArea_area_container_num { background-color: transparent; }），重跑 PASS。"
+}

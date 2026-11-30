@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "round": 1,
+  "failures": [],
+  "checks": {
+    "relative-imports": "PASS"
+  },
+  "notes": "i18n scenario A (hardcoded Chinese). Removed antd ConfigProvider/locale from app.jsx; main.jsx IntlProvider+componentsLocales already scaffolded. context.jsx dual-track dark useEffect (body.aui3_1_dark + html.dark). Icon imports rewritten to @/shared/Icon (default export). assets/shared/ip-input.jsx kept at original relative path for region-config (step 6b will replace). chart.jsx/antd-zh.js not copied (unused/locale handled by IntlProvider). device-selection ./assets/uploads/ paths rewritten to /uploads/. No component library swap (antd kept for step 6b)."
+}
