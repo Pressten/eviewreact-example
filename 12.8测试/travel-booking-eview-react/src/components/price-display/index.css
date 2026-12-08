@@ -1,0 +1,26 @@
+.price-display {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--critical);
+}
+
+.price-display-cur {
+  font: var(--font-body-s);
+  margin-right: 0.125rem;
+}
+
+.price-display-suffix {
+  font: var(--font-caption-m);
+  color: var(--on-surface-variant);
+  margin-left: 0.125rem;
+}
+
+.price-display-md .price-display-int {
+  font: var(--font-headline-m);
+  font-weight: var(--font-weight-bold);
+}
+
+.price-display-sm .price-display-int {
+  font: var(--font-headline-s);
+  font-weight: var(--font-weight-semibold);
+}

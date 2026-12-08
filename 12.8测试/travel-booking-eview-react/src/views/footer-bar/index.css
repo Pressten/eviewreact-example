@@ -1,0 +1,107 @@
+.site-footer {
+  background: var(--surface-container-highest);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.site-footer-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--spacing-10) var(--spacing-6) var(--spacing-8);
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: var(--spacing-8);
+}
+
+.f-brand-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2-5);
+}
+
+.f-brand-logo {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f-brand-name {
+  font: var(--font-headline-m);
+  font-weight: var(--font-weight-bold);
+  color: var(--on-surface);
+}
+
+.f-brand-slogan {
+  margin: var(--spacing-3) 0 0;
+  font: var(--font-body-m);
+  color: var(--on-surface-variant);
+  max-width: 24rem;
+}
+
+.f-hotline {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-4);
+}
+
+.f-hotline-icon {
+  color: var(--primary);
+}
+
+.f-hotline-num {
+  font: var(--font-headline-s);
+  font-weight: var(--font-weight-bold);
+  color: var(--on-surface);
+}
+
+.f-hotline-label {
+  font: var(--font-caption-m);
+  color: var(--on-surface-variant);
+}
+
+.f-col-title {
+  margin: 0 0 var(--spacing-3);
+  font: var(--font-body-m);
+  font-weight: var(--font-weight-semibold);
+  color: var(--on-surface);
+}
+
+.f-link {
+  display: block;
+  padding: var(--spacing-1) 0;
+  font: var(--font-body-m);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  width: fit-content;
+}
+
+.f-link:hover {
+  color: var(--interactive-link);
+}
+
+.f-bottom {
+  border-top: 1px solid var(--outline-variant);
+}
+
+.f-bottom-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--spacing-4) var(--spacing-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  font: var(--font-caption-m);
+  color: var(--text-disabled);
+}
+
+@media (max-width: 1024px) {
+  .site-footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}

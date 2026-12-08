@@ -1,0 +1,133 @@
+.rv-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.rv-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-4);
+}
+
+.rv-card {
+  background: var(--surface-container-highest);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.rv-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.rv-avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.rv-head-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.rv-name {
+  font: var(--font-body-m);
+  font-weight: var(--font-weight-semibold);
+  color: var(--on-surface);
+}
+
+.rv-date {
+  font: var(--font-caption-m);
+  color: var(--on-surface-variant);
+}
+
+.rv-rate {
+  font-size: 0.75rem;
+}
+
+.rv-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  padding: 0.25rem var(--spacing-2-5);
+  border-radius: var(--radius-full);
+  background: var(--primary-container);
+  color: var(--primary);
+  font: var(--font-caption-m);
+  font-weight: var(--font-weight-medium);
+}
+
+.rv-content {
+  margin: 0;
+  font: var(--font-body-s);
+  color: var(--on-surface);
+  line-height: 1.625;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rv-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.rv-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font: var(--font-caption-m);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+}
+
+.rv-like:hover {
+  color: var(--primary);
+}
+
+.rv-like.liked {
+  color: var(--critical);
+}
+
+.rv-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.rv-tags .ant-tag {
+  margin-inline-end: var(--spacing-1);
+  margin-block-end: var(--spacing-1);
+}
+
+.rv-tags .ant-tag:last-child {
+  margin-inline-end: 0;
+}
+
+@media (max-width: 1024px) {
+  .rv-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .rv-grid {
+    grid-template-columns: 1fr;
+  }
+}

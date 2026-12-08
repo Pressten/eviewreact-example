@@ -1,0 +1,190 @@
+.ps-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.ps-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: var(--spacing-4);
+}
+
+/* ── 秒杀卡 ── */
+.ps-seckill {
+  position: relative;
+  border-radius: var(--radius-container);
+  padding: var(--spacing-5);
+  background: linear-gradient(120deg, var(--red-50), var(--orange-50));
+  color: var(--on-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  overflow: hidden;
+}
+
+.ps-seckill-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.24);
+  padding: var(--spacing-1) var(--spacing-3);
+  font: var(--font-caption-m);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.ps-seckill-title {
+  margin: 0;
+  font: var(--font-headline-l);
+  font-weight: var(--font-weight-bold);
+}
+
+.ps-seckill-subtitle {
+  margin: 0;
+  font: var(--font-body-s);
+  opacity: 0.92;
+}
+
+.ps-seckill-count {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1-5);
+  margin-top: var(--spacing-2);
+}
+
+.ps-seckill-tip {
+  font: var(--font-caption-m);
+  margin-right: var(--spacing-1);
+}
+
+.ps-digit {
+  min-width: 1.75rem;
+  padding: 0.125rem var(--spacing-1);
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-base);
+  text-align: center;
+  font: var(--font-body-m);
+  font-weight: var(--font-weight-bold);
+}
+
+.ps-colon {
+  font-weight: var(--font-weight-bold);
+}
+
+.ps-seckill-btn {
+  margin-top: var(--spacing-2);
+  align-self: flex-start;
+}
+
+/* ── 优惠券 ── */
+.ps-coupon {
+  display: flex;
+  align-items: stretch;
+  background: var(--surface-container-highest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-container);
+  overflow: hidden;
+}
+
+.ps-coupon-amount {
+  width: 5.5rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding: var(--spacing-4) var(--spacing-2);
+  background: var(--critical-container);
+  color: var(--critical);
+  flex-shrink: 0;
+}
+
+.ps-coupon-cur {
+  font: var(--font-body-m);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ps-coupon-num {
+  font: var(--font-headline-l);
+  font-weight: var(--font-weight-bold);
+}
+
+.ps-coupon-info {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-3) var(--spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.ps-coupon-scope {
+  font: var(--font-body-m);
+  font-weight: var(--font-weight-medium);
+  color: var(--on-surface);
+}
+
+.ps-coupon-desc {
+  font: var(--font-caption-m);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-coupon-meta {
+  margin-top: var(--spacing-1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  font: var(--font-caption-m);
+  color: var(--on-surface-variant);
+}
+
+.ps-coupon-link {
+  color: var(--interactive-link);
+  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.ps-coupon-link:hover {
+  color: var(--interactive-link-hover);
+}
+
+.ps-coupon-received {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--success);
+  white-space: nowrap;
+}
+
+/* ── 活动说明 ── */
+.ps-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font: var(--font-caption-m);
+  color: var(--on-surface-variant);
+  flex-wrap: wrap;
+}
+
+.ps-notice-icon {
+  flex-shrink: 0;
+}
+
+.ps-notice .ant-tag {
+  margin-inline-end: 0;
+}
+
+@media (max-width: 1024px) {
+  .ps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .ps-grid {
+    grid-template-columns: 1fr;
+  }
+}

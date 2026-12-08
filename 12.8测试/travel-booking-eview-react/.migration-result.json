@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "round": 2,
+  "failures": [],
+  "checks": {
+    "relative-imports": "PASS(skip)",
+    "i18n-keys": "PASS",
+    "imports": "PASS",
+    "chart-options": "PASS",
+    "table-defaults": "PASS",
+    "provider": "PASS",
+    "css": "PASS",
+    "token-drift": "PASS",
+    "props-preserved": "PASS",
+    "steps-defaults": "PASS",
+    "dark-mode": "PASS",
+    "messagedialog-defaults": "PASS",
+    "accordion": "PASS",
+    "crumbs": "PASS",
+    "dropdown": "PASS",
+    "select-options": "PASS",
+    "rangepicker": "PASS",
+    "group-jsx": "PASS",
+    "divmessage": "PASS",
+    "select-form": "PASS",
+    "icon-shim": "PASS",
+    "jsx-extension": "PASS",
+    "icon-names": "PASS",
+    "datepicker-format": "PASS"
+  },
+  "tableDefaultReviews": [
+    {
+      "file": "src/views/route-list/index.jsx",
+      "line": 95,
+      "allowSort": "源 days/departDate/seatsLeft/price 4 列有 sorter，保留默认 allowSort；其余 5 列显式 allowSort:false",
+      "enableZebraCrossing": "源无斑马纹，已加 false",
+      "enableColumnCompareUpdate": "源 columns 每渲染重建，已加 true",
+      "width": "源无显式容器宽，已加 width=\"unset\"",
+      "freezeCol": "无（源无 fixed/scroll.x，不加 freezeCol/freezeColPosition）",
+      "columnsAllWidth": "源无列宽，不写全列 width；分页 enablePagination+enableAutoPaging+pageSize=10+pageSizeOptions 前台分页；render 行数据取第 4 参 row.rawData 按 id 回查 dataset"
+    }
+  ],
+  "cssReviews": [],
+  "tokenDriftReviews": [],
+  "propsPreservedReviews": [
+    {
+      "type": "COUNT_MISMATCH",
+      "file": "src/views/hero-search/index.jsx",
+      "line": 118,
+      "family": "DatePicker",
+      "sourceStyle": "源 4 处 <DatePicker>（style 9rem×4）+ 1 处 <RangePicker>（style 13.5rem）",
+      "decision": "有意保留——非丢失，系 RangePicker→<DatePicker range> 迁移使家族计数 4→5（产物 5 处全部带 style：9rem×4 + 入住-离店 range 13.5rem，逐一配对无丢失）。源各站点的 antd-only id prop（bf-flight-depart/bf-flight-return/bf-hotel-range/bf-ticket-date/bf-tour-date）按「API 表查不到的 props 一律不写」移除，Field htmlFor 成无害死引用"
+    }
+  ],
+  "stepsReviews": [],
+  "messageDialogReviews": [],
+  "accordionReviews": [],
+  "dropdownReviews": [],
+  "datePickerFormatReviews": [],
+  "confirmedSiteRepairs": [
+    { "file": "src/views/header-bar/index.jsx", "line": 54, "site": "residual 手改 <Icon name=\"bell\"> → <IconPlusIcPublicBellClock>（候选[0]，catalog Bell 仅 BellClock 变体）", "repair": "props 复核：className=\"header-tool-icon\" + title=\"行程通知\" 原样保留，源站点无 onClick" },
+    { "file": "src/views/hero-search/index.jsx", "line": 105, "site": "residual 手改 <Icon name=\"arrow-right-left\"> → <IconPlusIcIctFromLeftToRight>（双向交换语义）", "repair": "props 复核：源 <Icon> 无交互 props（交互在外层 span），元素替换即可" },
+    { "file": "src/views/destination-grid/index.jsx", "line": 38, "site": "residual 手改 <Icon name=\"map-pin\"> → <IconPlusIcPublicMappinOnMap>（候选[0]）", "repair": "props 复核：section-head wrapper icon prop 传元素，iconSize/iconColor 原样" },
+    { "file": "src/views/review-wall/index.jsx", "line": 56, "site": "residual 手改 <Icon name=\"map-pin\"> → <IconPlusIcPublicMappinOnMap>（路线行）", "repair": "props 复核：源 <Icon> 无交互 props，仅装饰" },
+    { "file": "src/views/review-wall/index.jsx", "line": 64, "site": "residual 手改 <Icon name=\"thumbs-up\"> → <IconPlusIcPublicHandThumbsup>（catalog 实有，候选均为排序箭头语义不符）", "repair": "props 复核：源 <Icon> 无交互 props" },
+    { "file": "src/views/route-list/index.jsx", "line": 135, "site": "residual 手改 <Icon name=\"arrow-up-right\"> → <IconPlusIcIctOpenInNewTab>（「查看详情」跳转语义）", "repair": "props 复核：className + title + onClick 原样搬运（机器 HANDLER_PROPS 盲区已人工确认）" },
+    { "file": "src/views/trend-panel/index.jsx", "line": 67, "site": "residual 手改 <Icon name=\"settings\"> → <IconPlusIcPublicSetting>（候选，语义精确）", "repair": "props 复核：className + title + onClick 原样搬运（机器 HANDLER_PROPS 盲区已人工确认）" },
+    { "file": "src/mock/destinations.jsx + hotels.jsx + tickets.jsx（8 数据叶）+ src/components/section-head/index.jsx（5 wrapper 调用点）+ hero-search/header-bar 渲染站点（2 处）", "line": 0, "site": "占位→真名替换 15 处（hotel→Building / zap→Flash / badge-percent→Gift / compass→IctGuide / trending-up→PublicChart / landmark→BpitScenicSpot×3 / castle→PetalMapAmusementPark / trees→DigitalPowerPlantingTrees / flower-2→PetalMapPark / droplets→PublicSun）", "repair": "props 复核：数据叶与 wrapper 调用点仅换 icon= 元素，title/subtitle/action 原样；全部名取自 top-K 候选或 catalog 实有条目（check-icon-names PASS）" },
+    { "file": "src/shared/TextArea/TextArea.css", "line": 16, "site": "步骤 7 硬 FAIL 修复：TEXTAREA_DARK_OVERRIDE_MISSING（round 1 → round 2）", "repair": "主 agent 按 TextArea.md §4 明文处方补 .aui3_1_dark .ev_textArea_area_container_num { background-color: transparent; }，check-dark-mode 重跑 PASS" }
+  ],
+  "notes": "图标方案 C（octo.hdesign.huawei.com 不可达，DNS 失败），check-icon-names 已按方案 C 专属加跑 PASS。10 处图标无贴切 catalog 语义条目保守保留占位（snowflake×3 / mountain-snow×2 / sailboat×2 / bed-double×1 / castle×1），宁缺毋滥，可人工升级。check-props-preserved 的 COUNT_MISMATCH 1 项与 check-icon-shim --strict 的 handler 盲区复核均已逐条回应；其余 advisory 脚本（i18n-keys/css/token-drift/table-defaults/steps/messagedialog/accordion/dropdown/datepicker-format）脚本结论均无发现项，对应 reviews 字段如实留空。本门禁为纯静态检查，npm install / dev server 运行时验证不在范围内，由用户环境自理。"
+}

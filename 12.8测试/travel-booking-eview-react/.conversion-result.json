@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "round": 1,
+  "failures": [],
+  "checks": {
+    "relative-imports": "PASS"
+  },
+  "notes": "UMD 源码已全部搬入 eview-react Vite 工程。33 个 srcFiles 全部落位（app.jsx 重写为 eview 版；antd-zh.js 按 i18nScenario 删除；icon.jsx → src/shared/Icon/Icon.jsx 并改 export default）；public/shared/chart.jsx + ip-input.jsx 按原相对路径拷入（trend-panel 的 chart 导入路径未动，待步骤 6b 替换）。context.jsx 整文件原样搬入（AppProvider/useApp/isDark/toggleDark 契约不变，无 antd ConfigProvider 需删）；app.jsx 去 antd ConfigProvider/Empty/zhCN，isDark 改从 useApp() 取，AppProvider 包 AppShell，暗色改双轨 effect（body aui3_1_dark + html .dark）。10 个业务文件 Icon 导入改为 import Icon from \"@/shared/Icon\"（默认导入，Lucide 兜底保留）。3 处 ./public/uploads/ 资源引用按 pathRewrite 改 /uploads/（review-wall、header-bar 的 user.png，hero-search 的 background.jpg）。i18n scenario A：main.jsx 仅加 dayjs zh-cn locale 注册（hasDayjs=true 防御性接线，formatCnDate/formatWeekDate 实际为字面量+硬编码 WEEK_LABELS，运行时依赖由步骤 7 验证），IntlProvider/componentsLocales 保持 scaffold 原样，无 antd locale 导入/文件需删。check-relative-imports.cjs exit 0，all relative imports resolved。遗留（属后续步骤，不属本步骤范围）：antd 组件→eview-react 替换（步骤 6b）、Chart/IPInput 替换（步骤 6b）、Icon 图标转 icon+（步骤 6a）、antd message 调用未动。"
+}

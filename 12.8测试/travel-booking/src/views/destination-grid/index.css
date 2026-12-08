@@ -1,0 +1,144 @@
+.dst-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.dst-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-4);
+}
+
+.dst-card {
+  background: var(--surface-container-highest);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.dst-card:hover {
+  box-shadow: var(--shadow-base);
+  transform: translateY(-2px);
+}
+
+.dst-cover {
+  position: relative;
+  height: 8.5rem;
+  padding: var(--spacing-4);
+  display: flex;
+  align-items: flex-end;
+}
+
+.dst-cover-icon {
+  position: absolute;
+  top: 2.25rem;
+  right: 1.25rem;
+  color: var(--on-primary);
+  opacity: 0.9;
+}
+
+.dst-heat {
+  position: absolute;
+  top: var(--spacing-3);
+  left: var(--spacing-3);
+}
+
+.dst-heat .ant-tag {
+  margin-inline-end: 0;
+}
+
+.dst-cover-name {
+  font: var(--font-headline-l);
+  font-weight: var(--font-weight-bold);
+  color: var(--on-primary);
+}
+
+.dst-cover-province {
+  font: var(--font-caption-m);
+  color: var(--on-primary);
+  opacity: 0.85;
+  margin-top: 0.125rem;
+}
+
+.dst-body {
+  padding: var(--spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.dst-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.dst-tags .ant-tag {
+  margin-inline-end: var(--spacing-2);
+  margin-block-end: var(--spacing-1);
+}
+
+.dst-tags .ant-tag:last-child {
+  margin-inline-end: 0;
+}
+
+.dst-desc {
+  margin: 0;
+  font: var(--font-body-s);
+  color: var(--on-surface-variant);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.5rem;
+}
+
+.dst-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font: var(--font-body-s);
+  font-weight: var(--font-weight-medium);
+  color: var(--on-surface);
+}
+
+.dst-rating-icon {
+  color: var(--warning);
+}
+
+.dst-sales {
+  color: var(--on-surface-variant);
+  font-weight: var(--font-weight-normal);
+  margin-left: var(--spacing-1);
+}
+
+.dst-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dst-like {
+  color: var(--on-surface-variant);
+}
+
+.dst-like:hover {
+  color: var(--error);
+}
+
+.dst-like.liked {
+  color: var(--error);
+}
+
+@media (max-width: 1024px) {
+  .dst-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dst-grid {
+    grid-template-columns: 1fr;
+  }
+}
