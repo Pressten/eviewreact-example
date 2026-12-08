@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "round": 1,
+  "failures": [],
+  "checks": {
+    "relative-imports": "PASS"
+  },
+  "notes": "i18n scenario A（硬编码中文）：main.jsx 未改；antd-zh.js 未拷入，ConfigProvider（含 zhCN locale + renderEmpty/empty/spin）已从 app.jsx 删除。hasDayjs=true 但源项目仅用 dayjs format('YYYY-MM-DD') 数字格式，无中文星期/月份，故未加 dayjs locale 注册（步骤 7 复核）。AppProvider 保留在 app.jsx，新增 AppShell 内层组件消费 useApp().isDark 并挂双轨暗色 useEffect（body aui3_1_dark + html .dark）；context.jsx 整文件搬入（导出契约不变，内部 html .dark effect 保留，与 AppShell 双轨 effect 同源驱动、无冲突）。icon.jsx 搬入 src/shared/Icon/Icon.jsx（export default，Lucide 兜底未剥离，ICON_API_BASE 由 vite transform 改写为相对路径走 proxy）。chart.jsx/ip-input.jsx 按原相对路径拷入 public/shared/，业务 import 路径未动，待步骤 6b 替换。Chart.jsx 大写变体与 chart.jsx 在 APFS 大小写不敏感卷上是同一文件，无法同时存在；业务实际 import 的 public/shared/chart.jsx 已就位。遗留：业务代码仍 import antd（Tabs/Modal/Table/message 等，antd 不在 package.json），HUICharts 为 window 全局（chart.jsx 已优雅降级）——均为步骤 6b 替换范围。"
+}

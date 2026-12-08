@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "round": 1,
+  "failures": [],
+  "checks": {
+    "relative-imports": "PASS(skip)",
+    "i18n-keys": "PASS",
+    "imports": "PASS",
+    "chart-options": "PASS",
+    "table-defaults": "PASS",
+    "provider": "PASS",
+    "css": "PASS",
+    "token-drift": "PASS",
+    "props-preserved": "PASS",
+    "steps-defaults": "PASS",
+    "dark-mode": "PASS",
+    "messagedialog-defaults": "PASS",
+    "accordion": "PASS",
+    "crumbs": "PASS",
+    "dropdown": "PASS",
+    "select-options": "PASS",
+    "rangepicker": "PASS",
+    "group-jsx": "PASS",
+    "divmessage": "PASS",
+    "select-form": "PASS",
+    "icon-shim": "PASS",
+    "jsx-extension": "PASS",
+    "datepicker-format": "PASS",
+    "icon-names": "PASS"
+  },
+  "notes": "22 个必跑脚本 + 方案 C 专属 check-icon-names 全部 exit 0。relative-imports 按规则跳过（.umd-conversion.json verification.relativeImports=PASS，步骤 4 已过）。check-props-preserved 报 1 处 STYLE_DROPPED，已补回 style 后复跑 PASS（见 propsPreservedReviews）。本门禁为纯静态检查，npm install / dev server 运行时验证不在范围内，由用户环境自理。",
+  "tableDefaultReviews": [],
+  "cssReviews": [
+    { "file": "src/views/device-list/index.css", "line": 21, "type": "EV_CLASSNAME", "value": ".ev_table_has_paging", "decision": "覆盖组件库样式，保留——eview Table 分页栏 calc(100% - 3rem) 在无固定高度卡片容器中失效（Table.md §2 分页栏位置偏移），按方案 A 用 .device-list-card 作用域覆盖 height:auto，业务类名前缀限定，非自定义违规" },
+    { "file": "src/views/device-list/index.css", "line": 24, "type": "EV_CLASSNAME", "value": ".ev_paging", "decision": "覆盖组件库样式，保留——同上，Table 分页栏溢出修复（.device-list-card .ev_paging.ev_table_paging），带业务作用域限定" },
+    { "file": "src/views/device-list/index.css", "line": 24, "type": "EV_CLASSNAME", "value": ".ev_table_paging", "decision": "覆盖组件库样式，保留——同上，同一覆盖规则的双类名选择器" }
+  ],
+  "tokenDriftReviews": [],
+  "propsPreservedReviews": [
+    { "type": "STYLE_DROPPED", "file": "src/views/batch-wizard/index.jsx", "line": 115, "family": "Select", "sourceStyle": "width: \"18rem\"", "decision": "应补回，已补回——源 Select（showSearch 形态→InputSelect 包壳）的 style={{ width: \"18rem\" }} 已原样带上到 <InputSelect>，修复后复跑 check-props-preserved PASS" }
+  ],
+  "stepsReviews": [],
+  "messageDialogReviews": [],
+  "accordionReviews": [],
+  "dropdownReviews": [],
+  "datePickerFormatReviews": [],
+  "confirmedSiteRepairs": [
+    { "file": "src/views/header-bar/index.jsx", "type": "RESIDUAL_MANUAL_REWRITE_BLINDSPOT_REVIEW", "decision": "6a residual 手改站点（bell→IconPlusIcPublicBellClock）人工复核：className 由外层 span 透传，无 antd Button 外壳可剥，无 handler 丢失" },
+    { "file": "src/views/device-list/index.jsx", "type": "RESIDUAL_MANUAL_REWRITE_BLINDSPOT_REVIEW", "decision": "6a residual 手改站点（rotate-cw→IconPlusIcCarRotateRight、user-round→IconPlusIcCarUser、router→IconPlusIcIctLteLogicalRouter）人工复核：className 透传，无 handler 丢失" },
+    { "file": "src/views/batch-wizard/index.jsx", "type": "RESIDUAL_MANUAL_REWRITE_BLINDSPOT_REVIEW", "decision": "6a residual 手改站点（user-round→IconPlusIcCarUser）人工复核：无 handler 丢失；主题切换 onClick={toggleDark} 位于外层 <span className=\"header-icon-btn\">（非图标改写目标），未受影响" }
+  ]
+}

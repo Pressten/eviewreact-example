@@ -1,0 +1,26 @@
+/* 左侧垂直导航 — 展开宽度 16rem，浅色 surface，随暗色 token 自动换肤 */
+.side-menu {
+  flex: 0 0 16rem;
+  width: 16rem;
+  background: var(--surface-container-highest);
+  padding-top: var(--spacing-2);
+}
+
+/* 侧栏品牌区 */
+.side-menu-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-6) var(--spacing-8) var(--spacing-4) 1rem;
+}
+
+.side-menu-brand-icon {
+  color: var(--color-brand);
+}
+
+.side-menu-brand-title {
+  font: var(--font-headline-s);
+  font-weight: var(--font-weight-semibold);
+  color: var(--on-surface);
+  white-space: nowrap;
+}

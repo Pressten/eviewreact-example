@@ -1,0 +1,99 @@
+/* 监控大盘 — 图表卡片（每张容器确定高度）+ 设备信息描述区 */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gutter);
+}
+
+/* 两列布局：左列 3fr（折线 + 柱状 堆叠），右列 2fr（饼图） */
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--spacing-gutter);
+  align-items: start;
+}
+
+.dashboard-left {
+  display: grid;
+  grid-template-rows: 16rem 16rem;
+  gap: var(--spacing-gutter);
+  min-width: 0;
+}
+
+.dashboard-right {
+  min-width: 0;
+}
+
+/* 图表卡片 — Level 1 容器；高度确定（16rem / 33rem），无弹性回环风险 */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-container-highest);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-6);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chart-card-pie {
+  height: calc(16rem + 16rem + var(--spacing-gutter));
+}
+
+.chart-card-title {
+  font: var(--font-headline-m);
+  font-weight: var(--font-weight-semibold);
+  color: var(--on-surface);
+  margin-bottom: var(--spacing-4);
+  flex: 0 0 auto;
+}
+
+/* 图表填充剩余高度：flex:1 + minHeight/minWidth 兜底 */
+.chart-fill {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* 设备信息描述区 — 自定义定义列表（label: value 两列排布） */
+.info-card {
+  background: var(--surface-container-highest);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-inset);
+}
+
+.info-card-title {
+  font: var(--font-headline-m);
+  font-weight: var(--font-weight-semibold);
+  color: var(--on-surface);
+  margin-bottom: var(--spacing-8);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-6) var(--spacing-gutter);
+  margin: 0;
+}
+
+.info-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.info-item dt {
+  flex: 0 0 auto;
+  min-width: 7.5rem;
+  font: var(--font-body-m);
+  color: var(--on-surface-variant);
+}
+
+.info-item dd {
+  font: var(--font-body-m);
+  font-weight: var(--font-weight-medium);
+  color: var(--on-surface);
+  margin: 0;
+}

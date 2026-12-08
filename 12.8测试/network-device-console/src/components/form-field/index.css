@@ -1,0 +1,56 @@
+/* 表单字段骨架 — 标签居左（CSS Grid），标签逐行左对齐 */
+.form-field {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  column-gap: var(--spacing-8);
+  align-items: start;
+  min-width: 0;
+}
+
+.form-field-label {
+  position: relative;
+  font: var(--font-body-m);
+  line-height: 2rem;
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+
+/* 必填星号：突出在标签左侧垂直居中，不占位 */
+.form-field-label.required::before {
+  content: "*";
+  position: absolute;
+  left: -0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-error);
+  font: var(--font-body-m);
+}
+
+.form-field-control {
+  position: relative;
+  min-width: 0;
+}
+
+/* 校验文案：覆盖在控件下方，不占位 */
+.form-field-error {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.25rem;
+  font: var(--font-caption-m);
+  color: var(--color-error);
+}
+
+/* 控件行内附加说明（如单位、取值范围） */
+.form-field-note {
+  font: var(--font-body-s);
+  color: var(--on-surface-variant);
+  line-height: 2rem;
+  white-space: nowrap;
+}
+
+.inline-control {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}

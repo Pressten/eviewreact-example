@@ -1,0 +1,86 @@
+/* 设备列表 — 筛选栏 + 表格卡片 */
+.device-list-card {
+  background: var(--surface-container-highest);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-inset);
+}
+
+/* 筛选栏一行（窄屏自动换行） */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-6);
+  margin-bottom: var(--spacing-8);
+}
+
+.filter-search {
+  width: 16rem;
+}
+
+.filter-model {
+  width: 13rem;
+}
+
+.filter-tags {
+  width: 14rem;
+}
+
+.filter-search-icon {
+  color: var(--color-text-placeholder);
+}
+
+/* 设备名链接 */
+.device-link {
+  color: var(--interactive-link);
+  cursor: pointer;
+}
+
+.device-link:hover {
+  color: var(--interactive-link-hover);
+}
+
+.device-link:active {
+  color: var(--interactive-link-active);
+}
+
+/* CPU 使用率单元格 */
+.cpu-cell {
+  width: 9rem;
+}
+
+/* 操作列：纯图标 + 更多下拉 */
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.row-action-icon {
+  color: var(--color-text-secondary);
+}
+
+.row-action-icon:hover {
+  color: var(--color-brand);
+}
+
+.row-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.row-more:hover {
+  color: var(--color-brand);
+}
+
+/* 编辑弹窗表单 — 弹窗内紧凑密度，字段纵向间距 1rem */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding-top: var(--spacing-2);
+}

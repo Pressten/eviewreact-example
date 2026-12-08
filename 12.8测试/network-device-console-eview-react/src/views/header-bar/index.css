@@ -1,0 +1,64 @@
+/* 顶部栏 — 高度 48px，承载全局导航 */
+.header-bar {
+  height: 48px;
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-inset);
+  background: var(--surface-container-highest);
+  border-bottom: 1px solid var(--divider);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+/* 纯图标按钮（主题切换 / 消息通知锚点） */
+.header-icon-btn {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-base);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.header-icon-btn:hover {
+  background: var(--surface-variant);
+  color: var(--color-brand);
+}
+
+/* 用户区（Dropdown 触发器） */
+.header-user {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-base);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.header-user:hover {
+  background: var(--surface-variant);
+}
+
+.header-user-name {
+  font: var(--font-body-m);
+  font-weight: var(--font-weight-medium);
+}
+
+.header-user-arrow {
+  color: var(--color-text-secondary);
+}

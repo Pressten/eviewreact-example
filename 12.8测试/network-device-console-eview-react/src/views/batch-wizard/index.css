@@ -1,0 +1,76 @@
+/* 批量新增向导 — 步骤条 + 三步内容 + 底部按钮 */
+.wizard-card {
+  background: var(--surface-container-highest);
+  border-radius: var(--radius-container);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-inset);
+}
+
+.wizard-steps {
+  margin-bottom: var(--spacing-16);
+}
+
+/* 步骤内容区：固定最小高度，切换步骤不跳动 */
+.wizard-body {
+  min-height: 20rem;
+}
+
+.wizard-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  max-width: 38rem;
+}
+
+/* 确认提交 — H5 汇总卡片 */
+.wizard-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gutter);
+}
+
+.confirm-card {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-container);
+  padding: var(--spacing-8);
+}
+
+.confirm-card-title {
+  font: var(--font-headline-m);
+  font-weight: var(--font-weight-semibold);
+  color: var(--on-surface);
+  margin-bottom: var(--spacing-6);
+}
+
+.confirm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-6) var(--spacing-gutter);
+  margin: 0;
+}
+
+.confirm-item-wide {
+  grid-column: span 2;
+}
+
+.confirm-item dt {
+  font: var(--font-body-m);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--spacing-1);
+}
+
+.confirm-item dd {
+  font: var(--font-body-m);
+  font-weight: var(--font-weight-medium);
+  color: var(--on-surface);
+  margin: 0;
+  word-break: break-all;
+}
+
+/* 底部按钮组靠右：次要在前，主操作最右 */
+.wizard-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-16);
+}
